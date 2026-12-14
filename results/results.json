@@ -1,0 +1,273 @@
+{
+  "data": "FULLY SYNTHETIC simulated ICU time-series; no real patients",
+  "task": "predict sepsis onset within next 6 hours",
+  "seed": 20261214,
+  "n_patients": 1500,
+  "sepsis_patients": 450,
+  "hours_per_patient": 48,
+  "vitals": [
+    "hr",
+    "sbp",
+    "map",
+    "temp",
+    "rr",
+    "spo2",
+    "lactate",
+    "wbc"
+  ],
+  "n_features": 47,
+  "feature_names": [
+    "current:hr",
+    "current:sbp",
+    "current:map",
+    "current:temp",
+    "current:rr",
+    "current:spo2",
+    "current:lactate",
+    "current:wbc",
+    "rolling_mean_6h:hr",
+    "rolling_mean_6h:sbp",
+    "rolling_mean_6h:map",
+    "rolling_mean_6h:temp",
+    "rolling_mean_6h:rr",
+    "rolling_mean_6h:spo2",
+    "rolling_mean_6h:lactate",
+    "rolling_mean_6h:wbc",
+    "slope_6h_per_h:hr",
+    "slope_6h_per_h:sbp",
+    "slope_6h_per_h:map",
+    "slope_6h_per_h:temp",
+    "slope_6h_per_h:rr",
+    "slope_6h_per_h:spo2",
+    "slope_6h_per_h:lactate",
+    "slope_6h_per_h:wbc",
+    "std_6h:hr",
+    "std_6h:sbp",
+    "std_6h:map",
+    "std_6h:temp",
+    "std_6h:rr",
+    "std_6h:spo2",
+    "std_6h:lactate",
+    "std_6h:wbc",
+    "delta_from_baseline:hr",
+    "delta_from_baseline:sbp",
+    "delta_from_baseline:map",
+    "delta_from_baseline:temp",
+    "delta_from_baseline:rr",
+    "delta_from_baseline:spo2",
+    "delta_from_baseline:lactate",
+    "delta_from_baseline:wbc",
+    "shock_index",
+    "shock_index_mean_6h",
+    "shock_index_delta_baseline",
+    "shock_index_slope_6h",
+    "shock_index_std_6h",
+    "age_scaled",
+    "comorbidity_count"
+  ],
+  "split_patients": {
+    "train": 900,
+    "validation": 300,
+    "test": 300
+  },
+  "samples": {
+    "train": 33227,
+    "validation": 11096,
+    "test": 10996
+  },
+  "positive_rate": {
+    "train": 0.04875553014115027,
+    "validation": 0.04866618601297765,
+    "test": 0.049108766824299745
+  },
+  "model": "MLP 48-24 ReLU, manual backprop + Adam, square-root class-weighted BCE, best-validation weights restored",
+  "baseline": "NEWS2-style aggregate score (RR, SpO2, SBP, HR, temp), current hour only",
+  "temporal_mlp": {
+    "roc_auc": 0.9730599478591062,
+    "pr_auc": 0.8528543577729483,
+    "sensitivity_at_90pct_specificity_test_roc": 0.9185185185185185,
+    "threshold_from_validation_at_90pct_specificity": 0.04677877738675948,
+    "test_at_threshold": {
+      "threshold": 0.04677877738675948,
+      "tp": 495,
+      "fp": 961,
+      "fn": 45,
+      "tn": 9495,
+      "sensitivity": 0.9166666666666666,
+      "specificity": 0.9080910482019893,
+      "ppv": 0.3399725274725275,
+      "npv": 0.9952830188679245,
+      "alert_rate": 0.13241178610403784
+    },
+    "lead_time": {
+      "sepsis_patients": 90,
+      "detected_before_onset": 89,
+      "detection_rate": 0.9888888888888889,
+      "median_lead_hours": 8.0,
+      "mean_lead_hours": 9.359550561797754
+    }
+  },
+  "news2_style_baseline": {
+    "roc_auc": 0.8594941943665165,
+    "pr_auc": 0.5051349881198617,
+    "sensitivity_at_90pct_specificity_test_roc": 0.676603613627934,
+    "threshold_from_validation_at_90pct_specificity": 4.0,
+    "test_at_threshold": {
+      "threshold": 4.0,
+      "tp": 295,
+      "fp": 453,
+      "fn": 245,
+      "tn": 10003,
+      "sensitivity": 0.5462962962962963,
+      "specificity": 0.9566755929609794,
+      "ppv": 0.39438502673796794,
+      "npv": 0.9760928961748634,
+      "alert_rate": 0.06802473626773373
+    },
+    "lead_time": {
+      "sepsis_patients": 90,
+      "detected_before_onset": 62,
+      "detection_rate": 0.6888888888888889,
+      "median_lead_hours": 5.0,
+      "mean_lead_hours": 5.483870967741935
+    }
+  },
+  "calibration_temporal_mlp_test": [
+    {
+      "bin": "0.0-0.1",
+      "n": 10021,
+      "mean_predicted": 0.00918543737313345,
+      "observed_rate": 0.006087216844626285
+    },
+    {
+      "bin": "0.1-0.2",
+      "n": 289,
+      "mean_predicted": 0.1434967566947786,
+      "observed_rate": 0.10380622837370242
+    },
+    {
+      "bin": "0.2-0.3",
+      "n": 117,
+      "mean_predicted": 0.24831524571171315,
+      "observed_rate": 0.17094017094017094
+    },
+    {
+      "bin": "0.3-0.4",
+      "n": 91,
+      "mean_predicted": 0.3448939406030493,
+      "observed_rate": 0.3516483516483517
+    },
+    {
+      "bin": "0.4-0.5",
+      "n": 50,
+      "mean_predicted": 0.4458195676273252,
+      "observed_rate": 0.4
+    },
+    {
+      "bin": "0.5-0.6",
+      "n": 45,
+      "mean_predicted": 0.5544024214096849,
+      "observed_rate": 0.5777777777777777
+    },
+    {
+      "bin": "0.6-0.7",
+      "n": 40,
+      "mean_predicted": 0.6501582623781914,
+      "observed_rate": 0.65
+    },
+    {
+      "bin": "0.7-0.8",
+      "n": 48,
+      "mean_predicted": 0.7523823771577834,
+      "observed_rate": 0.75
+    },
+    {
+      "bin": "0.8-0.9",
+      "n": 65,
+      "mean_predicted": 0.8505137312342748,
+      "observed_rate": 0.9384615384615385
+    },
+    {
+      "bin": "0.9-1.0",
+      "n": 230,
+      "mean_predicted": 0.9687359253528759,
+      "observed_rate": 0.991304347826087
+    }
+  ],
+  "calibration_baseline_platt_test": [
+    {
+      "bin": "0.0-0.1",
+      "n": 10248,
+      "mean_predicted": 0.0230065544349799,
+      "observed_rate": 0.02390710382513661
+    },
+    {
+      "bin": "0.1-0.2",
+      "n": 361,
+      "mean_predicted": 0.17402792038000078,
+      "observed_rate": 0.20221606648199447
+    },
+    {
+      "bin": "0.3-0.4",
+      "n": 161,
+      "mean_predicted": 0.31311986066279424,
+      "observed_rate": 0.34782608695652173
+    },
+    {
+      "bin": "0.4-0.5",
+      "n": 102,
+      "mean_predicted": 0.4965494861227745,
+      "observed_rate": 0.49019607843137253
+    },
+    {
+      "bin": "0.6-0.7",
+      "n": 52,
+      "mean_predicted": 0.6809126627161017,
+      "observed_rate": 0.8461538461538461
+    },
+    {
+      "bin": "0.8-0.9",
+      "n": 26,
+      "mean_predicted": 0.8219683684840835,
+      "observed_rate": 1.0
+    },
+    {
+      "bin": "0.9-1.0",
+      "n": 46,
+      "mean_predicted": 0.9283134138159478,
+      "observed_rate": 1.0
+    }
+  ],
+  "training_history_tail": [
+    {
+      "epoch": 56,
+      "train_loss": 0.00421174400587262,
+      "val_loss": 0.226276473614804
+    },
+    {
+      "epoch": 57,
+      "train_loss": 0.00454655242181297,
+      "val_loss": 0.2236212467412107
+    },
+    {
+      "epoch": 58,
+      "train_loss": 0.004786437255032503,
+      "val_loss": 0.2299136998592227
+    },
+    {
+      "epoch": 59,
+      "train_loss": 0.010241536828351758,
+      "val_loss": 0.2408942072228159
+    },
+    {
+      "epoch": 60,
+      "train_loss": 0.009437586738067973,
+      "val_loss": 0.23866198262039548
+    }
+  ],
+  "images": [
+    "docs/images/01_patient_trajectories.png",
+    "docs/images/02_roc_pr_curves.png",
+    "docs/images/03_lead_time_tradeoff.png"
+  ]
+}
